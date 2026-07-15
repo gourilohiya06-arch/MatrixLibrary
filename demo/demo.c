@@ -57,6 +57,63 @@ int main()
     printf("get(3,3) = %d\n", getDiagonal(&d, 3, 3));
     printf("get(4,4) = %d\n", getDiagonal(&d, 4, 4));
 
+    printf("\nTrace = %d\n", traceDiagonal(&d));
+
+    printf("\nAfter multiplying by 2:\n");
+    scalarMultiplyDiagonal(&d, 2);
+    displayDiagonal(&d);
+
+    DiagonalMatrix copy;
+
+    if(copyDiagonal(&d, &copy))
+    {
+        printf("\nCopy Successful\n");
+        displayDiagonal(&copy);
+    }
+    else
+    {
+        printf("\nCopy Failed\n");
+    }   
+
+    printf("\nComparing Original and Copy...\n");
+
+    if(compareDiagonal(&d, &copy))
+    printf("Matrices are Equal\n");
+    else
+    printf("Matrices are Different\n");
+
+    setDiagonal(&copy, 2, 2, 500);
+
+    printf("\nAfter modifying Copy...\n");
+
+    if(compareDiagonal(&d, &copy))
+    printf("Matrices are Equal\n");
+    else
+    printf("Matrices are Different\n");
+
+    DiagonalMatrix second;
+    DiagonalMatrix sum;
+
+    createDiagonal(&second, 4);
+
+    setDiagonal(&second,1,1,1);
+    setDiagonal(&second,2,2,2);
+    setDiagonal(&second,3,3,3);
+    setDiagonal(&second,4,4,4);
+
+    addDiagonal(&d,&second,&sum);
+
+    printf("\nAddition Result:\n");
+
+    displayDiagonal(&sum);
+
+    transposeDiagonal(&d);
+    printf("\nAfter Transpose:\n");
+    displayDiagonal(&d);
+
+    destroyDiagonal(&copy);
+    destroyDiagonal(&second);
+    destroyDiagonal(&sum);
     destroyDiagonal(&d);
 
     return 0;

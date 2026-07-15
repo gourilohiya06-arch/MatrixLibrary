@@ -87,3 +87,57 @@ void scalarMultiplyDiagonal(DiagonalMatrix *m, int scalar)
         m -> diag[i - 1] *= scalar;
     }
 }
+
+int copyDiagonal(const DiagonalMatrix *src, DiagonalMatrix *dest)
+{
+    int i;
+
+    if(src == dest || !createDiagonal(dest, src->n))
+        return 0;
+
+    for(i = 1; i <= src -> n; i++)
+    {
+        dest -> diag[i - 1] = src -> diag[i - 1];
+    }
+
+    return 1;
+}
+
+int compareDiagonal(const DiagonalMatrix *m1, const DiagonalMatrix *m2)
+{
+    int i;
+
+    if(m1 -> n != m2 -> n)
+    return 0;
+
+    for(i = 1; i <= m1 -> n; i++)
+    {
+        if(m1 -> diag[i - 1] != m2 -> diag[i - 1])
+        return 0;
+    }
+
+    return 1;
+}
+
+void transposeDiagonal(DiagonalMatrix *m)
+{
+    //A Diagonal Matrix is transpose of itself
+}
+
+int addDiagonal(const DiagonalMatrix *m1, const DiagonalMatrix *m2, DiagonalMatrix *result)
+{
+    if(m1 -> n != m2 -> n)
+    return 0;
+
+    if(!createDiagonal(result, m1->n))
+    return 0;
+
+    int i;
+
+    for(i = 1; i <= m1 -> n; i++)
+    {
+        result -> diag[i - 1] = m1 -> diag[i - 1] + m2 -> diag[i - 1];
+    }
+
+    return 1;
+}
